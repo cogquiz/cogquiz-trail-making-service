@@ -3,7 +3,9 @@ import { TypeOrmModule } from '@nestjs/typeorm';
 import { ConfigModule } from '@nestjs/config';
 import { LoggerModule } from './middleware/logger.module';
 import { TrailsTestResultModule } from './trails-test-result/trails-test-result.module';
-import { TrailsTestResult } from './trails-test-result/entities/trails-test-result.entity';
+import { TrailMakingSession } from './trails-test-result/entities/trails-session.entity';
+import { TrailMakingTrial } from './trails-test-result/entities/trails-trial.entity';
+import { TrailMakingResult } from './trails-test-result/entities/trails-result.entity';
 
 @Module({
   imports: [
@@ -22,8 +24,9 @@ import { TrailsTestResult } from './trails-test-result/entities/trails-test-resu
       ssl: {
         rejectUnauthorized: false,
       },
-      entities: [TrailsTestResult],
-      synchronize: false, // Disable in production
+      entities: [TrailMakingSession, TrailMakingTrial, TrailMakingResult],
+      synchronize: false, // Disable in production - use migrations
+      schema: 'trail_making',
     }),
     TrailsTestResultModule,
   ],
